@@ -3,16 +3,20 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
- "scripts": {
-  "start": "node src/server.js",
-  "test": "jest",
-  "test:unit": "jest tests/unit --coverage",
-  "test:int": "jest tests/integration --runInBand",
-  "test:e2e": "playwright test"
-},
-"jest": {
-  "testPathIgnorePatterns": ["/node_modules/", "/e2e/"]
-},
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest",
+    "test:unit": "jest tests/unit --coverage",
+    "test:int": "jest tests/integration --runInBand",
+    "test:e2e": "playwright test",
+    "test:cov": "jest --runInBand --coverage"
+  },
+  "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/e2e/"
+    ]
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
