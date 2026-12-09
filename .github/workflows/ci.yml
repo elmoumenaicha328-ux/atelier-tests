@@ -71,7 +71,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Construire l'image
-        run: docker build -t atelier-app:${{ github.sha }} .
+        run: docker build -t atelier-app:ci .
+
+      - name: Verifier l'image
+        run: docker image inspect atelier-app:ci
 
       - name: Scanner l'image avec Trivy
         run: >-
@@ -81,4 +84,4 @@ jobs:
           --exit-code 1
           --severity HIGH,CRITICAL
           --ignore-unfixed
-          atelier-app:${{ github.sha }}D
+          atelier-app:ci
